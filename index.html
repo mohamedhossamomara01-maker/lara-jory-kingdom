@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#7b4fd6">
+<meta name="description" content="ألعاب وحروف وأرقام للأطفال — من غير نت ومن غير إعلانات">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="لاروجي">
+<meta name="application-name" content="لاروجي">
 <title>مملكة لارا وجوري</title>
 <style>
 :root{--p:#7b4fd6;--p2:#a47bf0;--pink:#ff7eb6;--sun:#ffd23f;--mint:#3ecf9a;--sky:#4cc3ff;--bg:#fff6fb;--ink:#3b2a63}
@@ -658,6 +667,16 @@ document.getElementById("splash").onclick = function(){
   this.style.opacity = 0; setTimeout(() => this.remove(), 500);
   speak([VOICE.welcome, VOICE.streak(S.streak)]);
 };
+</script>
+<script>
+/* تشغيل كتطبيق مثبّت: خدمة العمل بتخلي التطبيق يفتح من غير نت بعد أول مرة */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("./sw.js", { scope: "./", updateViaCache: "none" }).then(function (reg) {
+      try { reg.update(); } catch (e) {}
+    }).catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
