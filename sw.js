@@ -1,7 +1,7 @@
 /* مملكة لارا وجوري — service worker
-   لما تنزّل نسخة جديدة من التطبيق، غيّر CACHE تحت (مثلاً larojy-v4)
+   لما تنزّل نسخة جديدة من التطبيق، غيّر CACHE تحت (مثلاً larojy-v5)
    عشان الكاش القديم يتمسح خالص ومحدش يعلق على نسخة قديمة. */
-const CACHE = 'larojy-v3';
+const CACHE = 'larojy-v7';
 const ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const SCOPE = self.registration.scope;
 const abs = p => new URL(p, SCOPE).href;
@@ -49,6 +49,9 @@ self.addEventListener('fetch', event => {
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
+
+  /* الفيديوهات: بلاش كاش. الطلبات المجزّأة (range) لو اتخزنت بتخرّب المشاهدة بعد كده. */
+  if (req.headers.get('range') || /\.(mp4|webm|m4a|mp3|ogg)$/i.test(url.pathname)) return;
 
   /* أي تنقّل داخل التطبيق يفتح index.html من الكاش فورًا */
   if (req.mode === 'navigate') {
